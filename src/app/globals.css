@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas-bg: #f5f5f3;
+  --shell-bg: #ffffff;
+  --panel-bg: #f8f8f6;
+  --card-bg: #ffffff;
+  --studio-bg: #f2f2ef;
+  --bg-page: #f8f8f6;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f2f2ef;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --border-subtle: #e5e7eb;
+  --topbar-bg: #0f2f2a;
+  --accent: #0f4c42;
+  --accent-hover: #0a362f;
+  --accent-soft: #e6f2ef;
+  --accent-text: #0f4c42;
+  --amber-accent: #e59322;
+  --amber-accent-hover: #cc7f16;
+  --deal-yellow: #facc15;
+  --deal-yellow-text: #111827;
+  --deal-bg: #ecfdf5;
+  --deal-text: #047857;
+}
+
+.dark {
+  --canvas-bg: #090d11;
+  --shell-bg: #0b1015;
+  --panel-bg: #111821;
+  --card-bg: #141c26;
+  --studio-bg: #1b2532;
+  --bg-page: #0b1015;
+  --bg-surface: #141c26;
+  --bg-surface-muted: #1b2532;
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --border-subtle: #1f2937;
+  --topbar-bg: #070b0e;
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-text: #34d399;
+  --amber-accent: #f59e0b;
+  --amber-accent-hover: #d97706;
+  --deal-yellow: #facc15;
+  --deal-yellow-text: #111827;
+  --deal-bg: rgba(16, 185, 129, 0.16);
+  --deal-text: #34d399;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--shell-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Independent scrollbars for left filter rail & right product catalog */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}
+
+.catalog-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--panel-bg);
+}
+.catalog-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.catalog-scroll::-webkit-scrollbar-track {
+  background: var(--panel-bg);
+}
+.catalog-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 76, 66, 0.35);
+  border-radius: 9999px;
+  border: 2px solid var(--panel-bg);
+}
+.dark .catalog-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(16, 185, 129, 0.35);
+}
+.catalog-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-2px);
+}
+
+.photo-zoom {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-lift:hover .photo-zoom {
+  transform: scale(1.03);
+}
+
+.btn-press {
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
